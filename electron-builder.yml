@@ -1,0 +1,46 @@
+appId: com.witheringtodeath.songcsi
+productName: Song CSI
+copyright: © 2026 witheringtodeath_
+directories:
+  app: app
+  output: dist/installer
+  buildResources: build
+files:
+  - "**/*"
+extraResources:
+  - from: engine
+    to: engine
+asar: true
+fileAssociations:
+  - ext:
+      - mp3
+      - m4a
+      - aac
+      - wav
+      - aif
+      - aiff
+      - flac
+      - ogg
+      - opus
+      - webm
+      - mp4
+    name: Song CSI audio
+    description: Audio file
+    role: Viewer
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Song-CSI-Setup-${version}.exe
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Song CSI
+  uninstallDisplayName: Song CSI
+  deleteAppDataOnUninstall: false

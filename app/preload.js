@@ -1,0 +1,42 @@
+// Bridge between the page and the main process. Only these calls are exposed.
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+
+const on = (channel, fn) => { const h = (e, x) => fn(x); ipcRenderer.on(channel, h); return () => ipcRenderer.removeListener(channel, h); };
+
+contextBridge.exposeInMainWorld('tl', {
+  platform: process.platform,
+  openDialog: () => ipcRenderer.invoke('open-dialog'),
+  importPath: p => ipcRenderer.invoke('import-path', p),
+  pathForFile: f => { try { return webUtils.getPathForFile(f); } catch (e) { return ''; } },
+  library: () => ipcRenderer.invoke('library'),
+  loadSong: id => ipcRenderer.invoke('load-song', id),
+  saveMeta: (id, patch) => ipcRenderer.invoke('save-meta', id, patch),
+  readStem: (id, stem) => ipcRenderer.invoke('read-stem', id, stem),
+  writeStem: (id, stem, bytes) => ipcRenderer.invoke('write-stem', id, stem, bytes),
+  removeStem: (id, stem) => ipcRenderer.invoke('remove-stem', id, stem),
+  exportTarget: (kind, base) => ipcRenderer.invoke('export-target', kind, base),
+  exportWrite: (token, name, bytes) => ipcRenderer.invoke('export-write', token, name, bytes),
+  exportDone: (token, reveal) => ipcRenderer.invoke('export-done', token, reveal),
+  setTheme: theme => ipcRenderer.invoke('set-theme', theme),
+  language: () => ipcRenderer.sendSync('get-lang'),
+  setLanguage: next => ipcRenderer.invoke('set-lang', next),
+  appInfo: () => ipcRenderer.invoke('app-info'),
+  deleteSong: id => ipcRenderer.invoke('delete-song', id),
+  revealSong: id => ipcRenderer.invoke('reveal-song', id),
+  saveText: (name, text) => ipcRenderer.invoke('save-text', name, text),
+  saveBinary: (name, bytes) => ipcRenderer.invoke('save-binary', name, bytes),
+  micAccess: () => ipcRenderer.invoke('mic-access'),
+  openExternal: url => ipcRenderer.invoke('open-external', url),
+  engineStatus: () => ipcRenderer.invoke('engine-status'),
+  installEngine: () => ipcRenderer.invoke('engine-install'),
+  installModels: () => ipcRenderer.invoke('models-install'),
+  listen: (id, cmd, wav) => ipcRenderer.invoke('listen', id, cmd, wav),
+  onListen: fn => on('listen-event', fn),
+  separate: (id, wav, opts) => ipcRenderer.invoke('separate', id, wav, opts),
+  prepareWav: id => ipcRenderer.invoke('prepare-wav', id),
+  cancelSeparation: id => ipcRenderer.invoke('separate-cancel', id),
+  onEngine: fn => on('engine-event', fn),
+  onSeparation: fn => on('sep-event', fn),
+  onMenu: fn => on('menu', fn),
+  onOpenPath: fn => on('open-path', fn),
+});

@@ -1,0 +1,23 @@
+{
+  "name": "song-csi-win",
+  "productName": "Song CSI",
+  "version": "2.3.0",
+  "description": "Windows port of Song CSI: chords, tabs and stem separation for any song",
+  "private": true,
+  "author": "witheringtodeath_",
+  "license": "MIT",
+  "scripts": {
+    "icon": "node scripts/make-icon.mjs",
+    "pack": "node scripts/pack.mjs",
+    "zip": "node scripts/zip.mjs",
+    "installer": "electron-builder --win nsis --x64",
+    "build": "node scripts/pack.mjs && node scripts/zip.mjs",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.1",
+    "electron-builder": "^26.18.0",
+    "vexflow": "^5.11.0"
+  }
+}

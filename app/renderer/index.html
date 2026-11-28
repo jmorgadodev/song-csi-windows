@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data:">
+<title>Song CSI</title>
+<script src="vendor/vexflow.js"></script>
+<script src="i18n.js"></script>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- Sidebar: library -->
+  <aside class="side" id="side">
+    <div class="side-top drag">
+      <div class="brand"><svg class="brand-mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><defs><linearGradient id="bmG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--logo-a)"/><stop offset="1" stop-color="var(--logo-b)"/></linearGradient></defs><g fill="none" stroke="url(#bmG)" stroke-width="2" stroke-linecap="round"><path d="M7.2 21.5A10 10 0 0 1 9 9.4"/><path d="M12.4 6.6A10 10 0 0 1 25.2 12"/><path d="M26 16.5a10 10 0 0 1-1.4 5.6"/><path d="M11.2 23.4A6.2 6.2 0 0 1 10.4 13"/><path d="M14 10.6A6.2 6.2 0 0 1 22 15.5"/><path d="M21.7 19.4a6.2 6.2 0 0 1-2.3 3.4"/><path d="M13.6 16v2.2M16 13.8v6.6M18.4 15.2v3.8"/></g><circle cx="22.6" cy="22.6" r="5.4" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M26.6 26.6 30 30" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/></svg><span class="brand-name">Song <b>CSI</b></span></div>
+    </div>
+    <button class="open-btn" id="openBtn" title="Open a song (Ctrl+O)">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Open Song…
+    </button>
+    <div class="side-label">Library</div>
+    <nav class="lib" id="lib" aria-label="Library"></nav>
+    <div class="side-foot">
+      <div class="lang-row">
+        <span class="lang-label">Language</span>
+        <div class="theme-seg lang-seg" id="langSeg" role="group" aria-label="Language">
+          <button data-lang="en" aria-checked="true">EN</button>
+          <button data-lang="es" aria-checked="false">ES</button>
+        </div>
+      </div>
+      <div class="theme-seg" id="themeSeg" role="radiogroup" aria-label="Theme">
+        <button data-theme="normal" role="radio" aria-checked="true" title="Normal: midnight blue with warm amber"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3Z" fill="currentColor"/></svg>Normal</button>
+        <button data-theme="light" role="radio" aria-checked="false" title="Light"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="8" r="3.1" fill="currentColor"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8H3M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Light</button>
+        <button data-theme="neon" role="radio" aria-checked="false" title="Neon: black with glowing neon colours"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M9.2 1.2 3.4 9h4l-1 5.8L12.6 7h-4l.6-5.8Z" fill="currentColor"/></svg>Neon</button>
+      </div>
+      <div class="engine-note" id="engineFoot"></div>
+      <div class="credit">Made by <b>witheringtodeath_</b></div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main" id="main">
+    <!-- Empty state -->
+    <section class="welcome" id="welcome">
+      <div class="welcome-inner">
+        <div class="drop" id="drop">
+          <div class="drop-glyph" aria-hidden="true">
+            <svg viewBox="0 0 120 84" width="140" height="98"><defs><linearGradient id="dgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--logo-a)"/><stop offset="1" stop-color="var(--logo-b)"/></linearGradient></defs>
+              <g fill="none" stroke="url(#dgG)" stroke-width="2.4" stroke-linecap="round"><path d="M30 66A34 34 0 0 1 34 18"/><path d="M44 10A34 34 0 0 1 90 30"/><path d="M92 44a34 34 0 0 1-4 20"/><path d="M40 70A23 23 0 0 1 37 32"/><path d="M48 24a23 23 0 0 1 34 18"/><path d="M80 55a23 23 0 0 1-8 12"/><path d="M48 46a12 12 0 0 1 18-10"/>
+                <path d="M50 52v6M55 45v20M60 49v12M65 43v22M70 50v8" stroke-width="2.8"/></g>
+              <circle cx="84" cy="62" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M93.5 71.5 104 82" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+          </div>
+          <h1>Drop a song. <em>Crack the case.</em></h1>
+          <p>Song CSI goes over every song for evidence: the beat, the key and every chord, written out for guitar, bass, piano or drums. Split it into vocals, drums, bass, both guitars, piano and the rest, then mute any of them while you play along.</p>
+          <div class="drop-actions"><button class="btn primary" id="openBtn2">Choose a Song…</button><span class="hint">mp3, m4a, wav, aiff, flac or ogg</span></div>
+        </div>
+        <div class="recent" id="recent"></div>
+      </div>
+    </section>
+
+    <!-- Song view -->
+    <section class="song" id="song" hidden>
+      <header class="song-head drag">
+        <div class="title-wrap">
+          <h1 class="song-title" id="songTitle">Song</h1>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="seg inst no-drag" role="group" aria-label="Instrument" id="instSeg">
+          <button data-inst="guitar" aria-pressed="true">Guitar 1</button>
+          <button data-inst="lead" aria-pressed="false">Guitar 2</button>
+          <button data-inst="bass" aria-pressed="false">Bass</button>
+          <button data-inst="piano" aria-pressed="false">Piano</button>
+          <button data-inst="drums" aria-pressed="false">Drums</button>
+        </div>
+        <div class="head-tools no-drag">
+          <button class="pill" id="tunerBtn" title="Tuner (Ctrl+T)">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M3.5 14a7 7 0 0 1 13 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10 14 13.2 7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="14" r="1.6" fill="currentColor"/></svg>
+            <span class="lbl">Tuner</span></button>
+          <button class="pill karaoke" id="karaokeBtn" aria-pressed="false" title="Karaoke (Ctrl+K)">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="12.5" cy="7" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.6 4 15.8a1.2 1.2 0 0 0 1.7 1.7L12 11.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span class="lbl">Karaoke</span></button>
+          <button class="pill" id="exportBtn" title="Export audio: the mix or each track (Ctrl+Shift+E)">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 12.5V3M6.5 6.2 10 2.7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10.5v4.2A2.3 2.3 0 0 0 6.3 17h7.4a2.3 2.3 0 0 0 2.3-2.3v-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span class="lbl">Export</span></button>
+        </div>
+      </header>
+
+      <div class="transport">
+        <button class="play" id="playBtn" aria-label="Play" title="Play / Pause (Space)">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path id="playIcon" d="M6 3.8v12.4L16 10z" fill="currentColor"/></svg>
+        </button>
+        <div class="clock"><span id="clock">0:00.0</span><span class="clock-dur" id="dur">/ 0:00</span></div>
+        <div class="barpos" id="barpos" title="Bar and beat">Bar –</div>
+        <div class="tsep"></div>
+        <button class="tbtn" id="loopBtn" aria-pressed="false" title="Loop (L). Drag across the ruler to set the range; Shift+L loops the current bar.">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 7h8.5a3 3 0 0 1 0 6H12M15 13H6.5a3 3 0 0 1 0-6H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 4.5 13.5 7 11 9.5M9 10.5 6.5 13 9 15.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="loopLabel">Loop</span>
+        </button>
+        <div class="tgroup" title="Playback speed. The pitch stays the same. Double-click to reset.">
+          <span class="tl">Speed</span>
+          <div class="stepper big"><button id="speedDown" aria-label="Slower">−</button><output id="speedOut">100%</output><button id="speedUp" aria-label="Faster">+</button></div>
+        </div>
+        <div class="tgroup" title="Key change in semitones. The chords follow. Double-click to reset.">
+          <span class="tl">Key</span>
+          <div class="stepper big"><button id="keyDown" aria-label="Key down">−</button><output id="keyOut">±0</output><button id="keyUp" aria-label="Key up">+</button></div>
+        </div>
+        <span class="tempo-status" id="tempoStatus" hidden></span>
+        <div class="grow"></div>
+        <button class="input-chip" id="inputBtn" title="Instrument or mic input (Ctrl+I)">
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 10a5.5 5.5 0 0 0 11 0M10 15.5V18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span id="inputLabel">Input</span><span class="meter" aria-hidden="true"><i id="inputMeter"></i></span>
+        </button>
+        <button class="rec" id="recBtn" title="Record your performance (Ctrl+R)" aria-pressed="false"><span class="rec-dot"></span><span id="recLabel">Record</span></button>
+        <div class="sep-status" id="sepStatus"></div>
+        <button class="btn primary" id="splitBtn" hidden>
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.5 2.5"/></svg>
+          Split into Instruments
+        </button>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="tl-scroll" id="tlScroll">
+          <div class="tl-heads" id="tlHeads"></div>
+          <div class="tl-lanes" id="tlLanes">
+            <div class="tl-inner" id="tlInner">
+              <div class="ruler" id="ruler"></div>
+              <div class="chord-lane" id="chordLane"></div>
+              <div class="tracks" id="tracks"></div>
+              <div class="loop-region" id="loopRegion" hidden></div>
+              <div class="playhead" id="playhead"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sep-panel" id="sepPanel" hidden></div>
+      </div>
+
+      <div class="lower" id="lower">
+        <section class="karaoke-stage" id="karaoke" hidden aria-label="Karaoke">
+          <div class="k-main">
+            <canvas id="kCanvas"></canvas>
+            <div class="k-overlay" id="kOverlay"></div>
+            <div class="k-hud">
+              <div class="k-note"><span class="k-lab">Target</span><b id="kTarget">–</b></div>
+              <div class="k-note you"><span class="k-lab">You</span><b id="kYou">–</b></div>
+              <div class="k-score" title="How often you're within a semitone of the original vocal, in any octave"><svg viewBox="0 0 64 64" width="58" height="58"><circle cx="32" cy="32" r="26" class="ring-bg"/><circle cx="32" cy="32" r="26" class="ring" id="kRing" pathLength="100"/></svg><span id="kScore">–</span></div>
+            </div>
+          </div>
+          <aside class="k-side">
+            <div class="k-lyrics-head"><span class="k-lab">Lyrics</span><span class="small-muted">Paste them in to sing along</span></div>
+            <textarea id="kLyrics" spellcheck="false" placeholder="Paste the lyrics here. They stay with this song."></textarea>
+          </aside>
+          <div class="k-bar">
+            <div class="k-ctl"><span class="k-lab">Guide vocal</span><input type="range" id="kGuide" min="0" max="1" step="0.01" value="0" style="--c:var(--st-vocals)"></div>
+            <div class="k-ctl"><span class="k-lab">Key</span><div class="stepper big"><button id="kKeyDown" aria-label="Key down">−</button><output id="kKeyOut">±0</output><button id="kKeyUp" aria-label="Key up">+</button></div></div>
+            <div class="k-ctl"><span class="k-lab">Mic</span><button class="pill" id="kMic" aria-pressed="false">Turn On Mic</button><span class="meter wide" aria-hidden="true"><i id="kMeter"></i></span></div>
+            <div class="k-ctl"><span class="k-lab">Echo</span><input type="range" id="kEcho" min="0" max="1" step="0.01" value="0.35"></div>
+            <div class="grow"></div>
+            <button class="rec big" id="kRec" aria-pressed="false"><span class="rec-dot"></span><span>Record Take</span></button>
+          </div>
+          <div class="k-gate" id="kGate" hidden></div>
+        </section>
+        <section class="now" id="nowPanel" aria-label="Now playing">
+          <div class="now-label">Now</div>
+          <div class="now-body" id="now"></div>
+        </section>
+        <section class="chart" aria-label="Chart">
+          <div class="chart-bar">
+            <div class="seg small" role="group" aria-label="Chart view">
+              <button id="viewSheet" aria-pressed="true">Chords</button>
+              <button id="viewTab" aria-pressed="false">Tab</button>
+              <button id="viewShapes" aria-pressed="false">Shapes</button>
+            </div>
+            <div class="chart-tools" id="chartTools">
+              <div class="tool" id="voicingTool"><span>Shapes</span>
+                <div class="seg mini" role="group" aria-label="Voicing"><button id="vOpen" aria-pressed="true">Open</button><button id="vPower" aria-pressed="false">Power</button></div></div>
+              <div class="tool" id="transTool"><span>Transpose</span><div class="stepper"><button id="tDown" aria-label="Transpose down">−</button><output id="tOut">0</output><button id="tUp" aria-label="Transpose up">+</button></div></div>
+              <div class="tool" id="capoTool"><span>Capo</span><div class="stepper"><button id="cDown" aria-label="Capo down">−</button><output id="cOut">0</output><button id="cUp" aria-label="Capo up">+</button></div></div>
+              <div class="tool" id="smoothTool"><span>Detail</span><input type="range" id="smooth" min="1" max="10" value="5" title="Left: more chord changes. Right: simpler chart."></div>
+              <div class="tool" id="srcTool" hidden><span>Tab</span><div class="seg mini" role="group" aria-label="What the tab shows"><button id="srcChords" aria-pressed="true" title="Chord shapes, one per chord">Chords</button><button id="srcNotes" aria-pressed="false" title="The notes this part plays, read by the note model">Notes</button></div></div>
+              <div class="tool" id="tuneTool" hidden><span>Tuning</span><select id="tuneSel" aria-label="Tuning for the tab"></select></div>
+              <label class="tool check" id="sevTool" title="Detect all chord qualities: 7ths, maj7, sus, dim, aug, 6ths"><input type="checkbox" id="sev"> All chords</label>
+              <div class="tool" id="dsensTool" hidden><span>Hits</span><input type="range" id="dsens" min="1" max="10" value="5" title="Left: fewer hits. Right: more hits."></div>
+            </div>
+          </div>
+          <div class="chart-body" id="chartBody">
+            <div class="sheet" id="sheet"></div>
+            <div class="tabview" id="tab" hidden></div>
+            <div class="shapes" id="shapes" hidden></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Engine install sheet -->
+<div class="sheet-backdrop" id="installSheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="stem-dots" aria-hidden="true"><i style="--c:var(--st-vocals)"></i><i style="--c:var(--st-drums)"></i><i style="--c:var(--st-bass)"></i><i style="--c:var(--st-guitar)"></i><i style="--c:var(--st-piano)"></i><i style="--c:var(--st-other)"></i></div>
+    <h2 id="installTitle">Set up instrument splitting</h2>
+    <p id="installText">Splitting uses Demucs, an open-source model that separates vocals, drums, bass, guitar, piano and everything else. It runs entirely on this PC. The first time, Song CSI downloads it once: Python, PyTorch, the model and the listening models for beats, chords and notes, about 450 MB.</p>
+    <div class="install-progress" id="installProg" hidden><div class="bar"><i id="installBar"></i></div><div class="install-msg" id="installMsg">Starting…</div></div>
+    <div class="sheet-actions" id="installActions">
+      <button class="btn" id="installCancel">Not Now</button>
+      <button class="btn primary" id="installGo">Download and Set Up</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tuner -->
+<div class="sheet-backdrop" id="tunerSheet" hidden>
+  <div class="tuner-card" role="dialog" aria-modal="true" aria-labelledby="tunerTitle">
+    <div class="tuner-top">
+      <h2 id="tunerTitle">Tuner</h2>
+      <select id="tuning" aria-label="Tuning"></select>
+      <div class="stepper"><button id="refDown" aria-label="Lower reference">−</button><output id="refOut">A 440</output><button id="refUp" aria-label="Raise reference">+</button></div>
+      <button class="close" id="tunerClose" aria-label="Close tuner">×</button>
+    </div>
+    <div class="gauge">
+      <svg viewBox="0 0 400 230" id="gaugeSvg" aria-hidden="true"></svg>
+      <div class="gauge-note"><b id="tNote">–</b><span id="tOct"></span></div>
+      <div class="gauge-read"><span id="tCents">Play a string</span><span id="tHz" class="mono"></span></div>
+    </div>
+    <div class="strings" id="tStrings"></div>
+    <p class="tuner-msg" id="tunerMsg"></p>
+  </div>
+</div>
+
+<!-- Input popover -->
+<div class="popover" id="inputPop" hidden>
+  <h3>Instrument or mic</h3>
+  <label class="fld"><span>Input</span><select id="inDevice"></select></label>
+  <label class="fld"><span>Level</span><input type="range" id="inGain" min="0" max="2" step="0.01" value="1"></label>
+  <label class="fld check"><input type="checkbox" id="inMonitor"> Hear yourself through Song CSI <em>(use headphones)</em></label>
+  <label class="fld"><span>Echo</span><input type="range" id="inEcho" min="0" max="1" step="0.01" value="0"></label>
+  <label class="fld check"><input type="checkbox" id="recBacking" checked> Record the song together with your input</label>
+  <div class="pop-actions"><button class="btn" id="inOff">Turn Off Input</button><button class="btn primary" id="inOn">Turn On Input</button></div>
+  <p class="pop-note" id="inNote">Plug a guitar into an audio interface or use your computer's microphone. Monitoring adds a little delay, so headphones work best.</p>
+</div>
+
+<!-- Export -->
+<div class="sheet-backdrop" id="exportSheet" hidden>
+  <div class="sheet-card export-card" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="ex-head"><h2 id="exportTitle">Export audio</h2><button class="close" id="exClose" aria-label="Close">×</button></div>
+    <div class="seg ex-kind" role="group" aria-label="What to export"><button data-kind="mix" aria-pressed="true">The Mix</button><button data-kind="tracks" aria-pressed="false">Separate Tracks</button></div>
+    <p class="ex-desc" id="exDesc"></p>
+    <div class="ex-tracks" id="exTracks"></div>
+    <div class="ex-opts">
+      <label class="fld check" id="exFxRow"><input type="checkbox" id="exFx" checked> <span id="exFxText">Keep the speed and key change</span></label>
+      <label class="fld check" id="exLoopRow"><input type="checkbox" id="exLoop"> <span id="exLoopText">Only the looped part</span></label>
+      <div class="ex-format"><span>Format</span><div class="seg mini" role="group" aria-label="Format" id="exBits"><button data-bits="16" aria-pressed="true">WAV 16-bit</button><button data-bits="24" aria-pressed="false">24-bit</button><button data-bits="32" aria-pressed="false">32-bit float</button></div><span class="ex-size mono" id="exSize"></span></div>
+    </div>
+    <div class="install-progress" id="exProg" hidden><div class="bar"><i id="exBar"></i></div><div class="install-msg" id="exMsg"></div></div>
+    <div class="sheet-actions"><button class="btn" id="exCancel">Cancel</button><button class="btn primary" id="exGo">Export…</button></div>
+  </div>
+</div>
+
+<div class="ctx" id="ctx" hidden></div>
+<div class="toast" id="toast" hidden></div>
+<script src="music.js"></script>
+<script src="app.js"></script>
+<script src="extras.js"></script>
+<script src="export.js"></script>
+<script src="tabview.js"></script>
+</body>
+</html>

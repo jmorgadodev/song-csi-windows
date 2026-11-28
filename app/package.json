@@ -1,0 +1,10 @@
+{
+  "name": "song-csi",
+  "productName": "Song CSI",
+  "version": "2.3.0",
+  "description": "Chords, tabs and stem separation for any song",
+  "main": "main.js",
+  "author": "witheringtodeath_",
+  "license": "MIT",
+  "private": true
+}
